@@ -1,0 +1,23 @@
+<?php
+$dbhost = "localhost";
+$dbname = "my_social_network_base";
+$dbuser = "root";
+$dbpassword = "root";
+
+
+try
+{
+    $pdo = new PDO("mysql:host=$dbhost;dbname=$dbname;charset=utf8", $dbuser, $dbpassword);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+}
+catch (Exception $exc)
+{
+    die("Erreur lors de l'accès à la base de données.");
+}
+
+
+function sanitize($str) : string {
+    return trim(htmlspecialchars($str, ENT_QUOTES, "UTF-8"));
+}
+
+?>
